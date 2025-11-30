@@ -3,15 +3,30 @@ using PasswordCheker.Utilities;
 
 namespace PasswordCheker.Core
 {
+    /// <summary>
+    /// Main class with business logic
+    /// </summary>
     public class PasswordChecker
     {
+        /// <summary>
+        /// List of common passwords
+        /// </summary>
         private readonly HashSet<string> _commonPasswords;
 
+        /// <summary>
+        /// Initialize PasswordChecker class
+        /// </summary>
+        /// <param name="commonPasswordsFilePath">Path of file with common passwords</param>
         public PasswordChecker(string commonPasswordsFilePath)
         {
             _commonPasswords = WordListLoader.LoadFromFile(commonPasswordsFilePath);
         }
 
+        /// <summary>
+        /// Searching password strength
+        /// </summary>
+        /// <param name="password">Password to check</param>
+        /// <returns>Instance of the class PasswordStrengthResult</returns>
         public PasswordStrengthResult CheckStrength(string password)
         {
             var result = new PasswordStrengthResult();
@@ -30,6 +45,9 @@ namespace PasswordCheker.Core
             if (_commonPasswords.Contains(password.ToLower()))
             {
                 result.Feedback += "The password was found in the list of frequently hacked passwords. ";
+                result.Strength = PasswordStrength.VeryWeak;
+                result.Score = result.Score / 2;
+                return result;
             }
 
             bool hasLower = false, hasUpper = false, hasDigit = false, hasSpecial = false;
@@ -43,7 +61,7 @@ namespace PasswordCheker.Core
             }
 
             if (!hasLower) result.Feedback += "Add lowercase letters. ";
-            if (!hasUpper) result.Feedback += "Add capital  letters. ";
+            if (!hasUpper) result.Feedback += "Add capital letters. ";
             if (!hasDigit) result.Feedback += "Add the numbers. ";
             if (!hasSpecial) result.Feedback += "Add special characters (!@#$% etc.). ";
 

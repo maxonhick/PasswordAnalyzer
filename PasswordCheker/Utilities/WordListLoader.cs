@@ -1,7 +1,15 @@
 ﻿namespace PasswordCheker.Utilities
 {
+    /// <summary>
+    /// Class to load words from file
+    /// </summary>
     public class WordListLoader
     {
+        /// <summary>
+        /// Load words from file
+        /// </summary>
+        /// <param name="filePath">Filepath of file with words</param>
+        /// <returns>HashSet of words</returns>
         public static HashSet<string> LoadFromFile(string filePath)
         {
             var commonPasswords = new HashSet<string>();

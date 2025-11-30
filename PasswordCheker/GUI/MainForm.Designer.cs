@@ -3,13 +3,13 @@ namespace PasswordSecurityAnalyzer.GUI
     partial class MainForm
     {
         private System.ComponentModel.IContainer components = null;
-        
-        // Основные элементы
+
+        // Basic elements
         private System.Windows.Forms.TabControl tabControl;
         private System.Windows.Forms.TabPage tabCheckPassword;
         private System.Windows.Forms.TabPage tabGeneratePassword;
-        
-        // Вкладка проверки пароля
+
+        // Password Verification tab
         private System.Windows.Forms.TextBox txtPasswordToCheck;
         private System.Windows.Forms.Button btnCheckPassword;
         private System.Windows.Forms.Label lblScore;
@@ -17,8 +17,8 @@ namespace PasswordSecurityAnalyzer.GUI
         private System.Windows.Forms.Label lblFeedback;
         private System.Windows.Forms.ProgressBar progressBarStrength;
         private System.Windows.Forms.Label lblEnterPassword;
-        
-        // Вкладка генерации пароля
+
+        // Password generation tab
         private System.Windows.Forms.TextBox txtGeneratedPassword;
         private System.Windows.Forms.Button btnGenerateRandom;
         private System.Windows.Forms.Button btnGeneratePassphrase;

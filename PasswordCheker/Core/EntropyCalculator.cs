@@ -35,7 +35,7 @@
             if (hasLower) size += 26;
             if (hasUpper) size += 26; 
             if (hasDigit) size += 10;
-            if (hasSpecial) size += 32;
+            if (hasSpecial) size += 25;
 
             return size;
         }
